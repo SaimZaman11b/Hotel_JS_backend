@@ -12,14 +12,13 @@ app.get('/', (req, resp) => {
     resp.send('Welcomde to the API');
 });
 
-
 const personroutes  = require('./routes/personroute');
 app.use('/person', personroutes);
 
 const menuitemsroutes = require('./routes/menuitemRoute');
 app.use('/menuitem', menuitemsroutes);
 
-const PORT = process.env.PORT;
+const PORT = process.env.PORT || 3000;
 
 app.listen(PORT,() => {
     console.log(`Server is running on port ${PORT}`);
