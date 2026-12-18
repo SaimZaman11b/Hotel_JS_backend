@@ -26,11 +26,11 @@ router.get('/', async(req,resp) => {
     }
 });
 
-router.get('/:taste', async(req,resp) => {
+router.get('/:tastetype', async(req,resp) => {
     try{
-        const taste = req.params.taste;
-        if(taste == 'sweet' || taste == 'sour' || taste == 'spicy'){
-            const response = await menuitem.find({taste:taste});
+        const tastetype = req.params.tastetype;
+        if(tastetype == 'sweet' || tastetype == 'sour' || tastetype == 'spicy'){
+            const response = await menuitem.find({taste:tastetype});
             console.log("fetched data successfully");
             resp.status(200).json(response);
         }else{
