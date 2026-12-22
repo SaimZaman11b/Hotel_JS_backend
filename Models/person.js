@@ -38,16 +38,15 @@ const PersonSchema = new mongoose.Schema({
         type:String
     }
 });
-PersonSchema.pre('save',async function(next) {
+PersonSchema.pre('save',async function() {
     const person = this; 
-    if(!person.isModified('password')) return next();
+    if(!person.isModified('password')) return;
     try{
         const salt = await bcrypt.genSalt(10);
         const hashedPassword = await bcrypt.hash(person.password,salt);
         person.password = hashedPassword;
-        next();
     }catch(err){
-        return next(err);
+        throw err;
     }
 });
 PersonSchema.methods.comparePassword = async function(candidatePassword) {

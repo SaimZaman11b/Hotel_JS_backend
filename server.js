@@ -23,7 +23,7 @@ app.get('/', (req, resp) => {
 });
 
 const personroutes  = require('./routes/personroute');
-app.use('/person',localauthmiddleware, personroutes);
+app.use('/person', personroutes);
 
 const menuitemsroutes = require('./routes/menuitemRoute');
 app.use('/menuitem',menuitemsroutes);
