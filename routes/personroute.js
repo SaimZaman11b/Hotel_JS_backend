@@ -12,8 +12,7 @@ router.post('/signup', async(req,resp) => {
             console.log('Data saved successfully:');
             const payload = {
                 id : response._id,
-                name : response.name,
-                work : response.work
+                name : response.username
             }
             const token = generateToken(payload);
             resp.status(200).json({response:response, token:token});
@@ -28,26 +27,37 @@ router.post('/login', async(req,resp) => {
     try{
         const {username,password} = req.body;
         const user = await person.findOne({username:username});
-        if( !user || await user.comparePassword(password)){
+        if( !user || !(await user.comparePassword(password))){
             return resp.status(401).json({error:'Invalid username or password'});
         }
         const payload = {
             id : user._id,
-            name : user.name,
-            work : user.work
+            name : user.username
         }
         const token = generateToken(payload);
-        resp.status(200).json(token);
+        resp.status(200).json({token:token});
     }catch(err){
         resp.status(500).json({ error:'Internal server error'});
     }
 })
-router.get('/', async(req,resp) => {
+router.get('/',jwtauthmiddleware, async(req,resp) => {
     try {
         const persons = await person.find();
         resp.status(200).json(persons);
     } catch (err) {
         console.log(err);
+        resp.status(500).json({ error:'Failed to fetch data'});
+    }
+});
+router.get('/profile', jwtauthmiddleware, async(req,resp) => {
+    try{
+        const user = req.user;
+        const response = await person.findById(user.id);
+        if(!response){
+            return resp.status(404).json({error:'User not found'});
+        }
+        resp.status(200).json(response);
+    }catch(err){
         resp.status(500).json({ error:'Failed to fetch data'});
     }
 });

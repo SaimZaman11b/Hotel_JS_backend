@@ -38,6 +38,7 @@ const PersonSchema = new mongoose.Schema({
         type:String
     }
 });
+//next functions is built in new mongoose middleware function which is called before saving the document
 PersonSchema.pre('save',async function() {
     const person = this; 
     if(!person.isModified('password')) return;
